@@ -1,0 +1,31 @@
+# Kali lab session, 10 Dec 2026 (Kali GNU/Linux Rolling 2025.4, user kali)
+# Events were generated with the 'logger' command to simulate attacks; rsyslog wrote them to /var/log/auth.log
+
+$ sudo systemctl status rsyslog
+Unit rsyslog.service could not be found.          <-- no syslog daemon, so no /var/log/auth.log
+
+$ sudo apt install rsyslog -y                       <-- rsyslog 8.2610.0-3 installed
+$ sudo systemctl enable --now rsyslog               <-- Active: running
+
+# Simulated brute force: 5 failed logins from one IP
+$ sudo bash -c 'for i in {1..5}; do logger -p auth.warning "Failed password for invalid user admin from 192.168.1.50 port 2222 ssh2"; done'
+$ sudo grep "Failed password" /var/log/auth.log | tail -5
+2026-12-10T09:13:48.930265-05:00 kali root: Failed password for invalid user admin from 192.168.1.50 port 2222 ssh2
+(... 4 more identical lines)
+
+$ sudo bash /home/kali/brute_force.sh
+===== BRUTE FORCE DETECTION =====
+ALERT: Possible Brute Force Attack!
+Source IP: 192.168.1.50
+Failed Attempts: 6           <-- 5 real events + 1 sudo audit line of my own grep command
+
+# Simulated privilege escalation
+$ sudo logger -p auth.warning "sudo: kali : TTY=pts/0 ; USER=root ; COMMAND=/usr/bin/cat /etc/shadow"
+$ sudo bash /home/kali/privilege_detect.sh
+ALERT: Suspicious privileged command detected!  (printed 6 times: 2 simulated events + 4 audit lines of my own logger/grep commands)
+
+# Other simulated events and detections
+PowerShell:   "Suspicious PowerShell encoded command detected: powershell.exe -enc ABC123"            -> ALERT
+Download:     "Unusual large data download detected: user=kali bytes=500000000"                        -> ALERT
+New location: "Successful login from new location: user=kali ip=203.0.113.25 country=Unknown"          -> ALERT
+Web attack:   "Suspicious web request detected: GET /../../etc/passwd source=198.51.100.20"            -> ALERT (path traversal)
