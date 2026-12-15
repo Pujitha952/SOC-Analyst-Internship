@@ -1,0 +1,22 @@
+=== engine ===
+[85120 - Suricata-Main] 2026-12-14 07:53:05 Info: detect: 1 rule files processed. 5 rules successfully loaded, 0 rules failed, 0 rules skipped
+[85120 - Suricata-Main] 2026-12-14 07:53:06 Notice: threads: Threads created -> W: 1 FM: 1 FR: 1   Engine started.
+=== test traffic sent at (local time) ===
+Mon Dec 14 07:53:27 AM EST 2026
+Mon Dec 14 12:53:27 PM UTC 2026
+=== fast.log ===
+12/14/2026-07:53:27.518999  [**] [1:1000001:1] LAB Suspicious User-Agent sqlmap [**] [Classification: Web Application Attack] [Priority: 1] {TCP} 127.0.0.1:56316 -> 127.0.0.1:8080
+12/14/2026-07:53:27.519000  [**] [1:1000001:1] LAB Suspicious User-Agent sqlmap [**] [Classification: Web Application Attack] [Priority: 1] {TCP} 127.0.0.1:56316 -> 127.0.0.1:8080
+12/14/2026-07:53:27.563120  [**] [1:1000002:1] LAB SQL injection UNION SELECT in URI [**] [Classification: Web Application Attack] [Priority: 1] {TCP} 127.0.0.1:56322 -> 127.0.0.1:8080
+12/14/2026-07:53:27.563120  [**] [1:1000002:1] LAB SQL injection UNION SELECT in URI [**] [Classification: Web Application Attack] [Priority: 1] {TCP} 127.0.0.1:56322 -> 127.0.0.1:8080
+12/14/2026-07:53:27.593243  [**] [1:1000003:1] LAB Path traversal in URI [**] [Classification: Web Application Attack] [Priority: 1] {TCP} 127.0.0.1:56332 -> 127.0.0.1:8080
+12/14/2026-07:53:27.593243  [**] [1:1000004:1] LAB Sensitive file etc/passwd requested [**] [Classification: Attempted Information Leak] [Priority: 2] {TCP} 127.0.0.1:56332 -> 127.0.0.1:8080
+12/14/2026-07:53:27.593243  [**] [1:1000004:1] LAB Sensitive file etc/passwd requested [**] [Classification: Attempted Information Leak] [Priority: 2] {TCP} 127.0.0.1:56332 -> 127.0.0.1:8080
+12/14/2026-07:53:27.627797  [**] [1:1000005:1] LAB Possible SSH brute force, 5 connections in 60s [**] [Classification: Attempted Administrator Privilege Gain] [Priority: 1] {TCP} 127.0.0.1:51626 -> 127.0.0.1:22
+12/14/2026-07:53:27.623866  [**] [1:1000005:1] LAB Possible SSH brute force, 5 connections in 60s [**] [Classification: Attempted Administrator Privilege Gain] [Priority: 1] {TCP} 127.0.0.1:51624 -> 127.0.0.1:22
+=== alert counts by signature (eve.json) ===
+      1 "signature":"LAB Path traversal in URI"
+      2 "signature":"LAB Possible SSH brute force, 5 connections in 60s"
+      2 "signature":"LAB Sensitive file etc/passwd requested"
+      2 "signature":"LAB SQL injection UNION SELECT in URI"
+      2 "signature":"LAB Suspicious User-Agent sqlmap"

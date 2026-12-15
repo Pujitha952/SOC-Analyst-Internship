@@ -1,0 +1,35 @@
+# Kali GNU/Linux Rolling 2025.4, 14 Dec 2026 (Kali clock: EST, UTC-5)
+$ sudo apt install suricata -y
+Setting up suricata-update (1.3.8-1) ...
+Setting up suricata (1:8.0.8-1) ...
+suricata.service is a disabled or a static unit, not starting it.
+
+$ sudo suricata-update
+14/12/2026 -- 07:38:12 - <Info> -- Writing rules to /var/lib/suricata/rules/suricata.rules: total: 69722; enabled: 53740; added: 69722; removed 0; modified: 0
+14/12/2026 -- 07:38:14 - <Info> -- Testing with suricata -T.
+14/12/2026 -- 07:39:25 - <Info> -- Done.
+
+$ ip -br a
+lo      UNKNOWN  127.0.0.1/8 ::1/128
+eth0    UP       10.0.2.15/24 fe80::3f92:e5d7:e2ef:f514/64
+
+$ sudo suricata -T -c /etc/suricata/suricata.yaml -v
+Notice: suricata: This is Suricata version 8.0.8 RELEASE running in SYSTEM mode
+Info: detect: 1 rule files processed. 53740 rules successfully loaded, 0 rules failed, 0 rules skipped
+Info: detect: 53745 signatures processed. 1317 are IP-only rules, 4555 are inspecting packet payload, 47636 inspect application layer, 111 are decoder event only
+Notice: suricata: Configuration provided was successfully loaded. Exiting.
+
+# Attempt 1: test traffic to external sites (no alerts)
+$ curl -s http://testmynids.org/uid/index.html      -> page says "This domain may be for sale" (parked domain, test page gone)
+$ sudo cat /var/log/suricata/fast.log               -> empty
+$ sudo suricata -c /etc/suricata/suricata.yaml -i eth0 -D   (second start)
+E: pidfile: pid file '/var/run/suricata.pid' exists and Suricata appears to be running. Aborting!
+$ sudo suricata -c /etc/suricata/suricata.yaml -i eth0 -k none -D
+$ sudo grep -E "capture.kernel_packets|decoder.pkts" stats.log | tail -4
+capture.kernel_packets | Total | 28
+decoder.pkts           | Total | 28
+capture.kernel_packets | Total | 14
+decoder.pkts           | Total | 14
+$ sudo grep '"event_type":"http"' /var/log/suricata/eve.json | tail -2     -> no output (no HTTP traffic seen)
+$ grep -i sqlmap /var/lib/suricata/rules/suricata.rules | head -3          -> only "ET JA3 Hash - sqlmap" TLS rules, no HTTP User-Agent rule
+$ curl -sI http://example.com | head -3                                    -> no output (no response from the VM)
