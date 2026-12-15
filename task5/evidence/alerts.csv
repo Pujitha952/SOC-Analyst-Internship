@@ -1,0 +1,14 @@
+time,rule,name,severity,src_ip
+2026-12-08 08:15,R3,Login from new source,Medium,198.51.100.55
+2026-12-08 10:02,R8,Web directory scanning,Medium,203.0.113.77
+2026-12-08 10:06,R7,Web path traversal,High,203.0.113.77
+2026-12-08 10:14,R1,SSH brute force,High,203.0.113.77
+2026-12-08 10:15,R1,SSH brute force,High,203.0.113.77
+2026-12-08 10:18,R2,Success after brute force,Critical,203.0.113.77
+2026-12-08 10:18,R3,Login from new source,Medium,203.0.113.77
+2026-12-08 10:23,R4,Privilege escalation via sudo,High,203.0.113.77
+2026-12-08 10:41,R10,New internal logon path (lateral movement),High,10.0.0.10
+2026-12-08 10:44,R6,Suspicious PowerShell,High,10.0.0.10
+2026-12-08 10:47,R5,New account made administrator,Critical,files01
+2026-12-08 10:55,R11,Data archived before transfer,High,files01
+2026-12-08 11:03,R9,Large outbound transfer,Critical,10.0.2.20
