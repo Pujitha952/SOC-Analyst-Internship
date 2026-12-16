@@ -1,0 +1,13 @@
+Benign baseline (8 Dec, attack removed): v1 alerts=1 [('R3', '08:15', '198.51.100.55')]; v2 alerts=1 [('R3', '08:15', '198.51.100.55')]
+S0 Original attack (baseline test)                   v1: DETECTED R1,R10,R11,R2,R3,R4,R5,R6,R7,R8,R9 v2: DETECTED R1,R10,R11,R2,R3,R4,R5,R6,R7,R8,R9
+S1 Slow brute force (1 try / 3 min)                  v1: MISSED   R3                       v2: DETECTED R1,R2,R3
+S2 Distributed brute force (8 IPs x 3 tries)         v1: MISSED   R3                       v2: DETECTED R1,R2,R3
+S3 Low-and-slow exfil (85 x 10 MB, every 3 min)      v1: MISSED                            v2: DETECTED R9
+S4 Exfil to allow-listed backup IP                   v1: MISSED                            v2: DETECTED R9
+S5 PowerShell short flag (-e )                       v1: MISSED                            v2: DETECTED R6
+S6 URL-encoded path traversal                        v1: MISSED                            v2: DETECTED R7
+S7 Slow directory scan (1 req / 40 s)                v1: MISSED                            v2: DETECTED R8
+S8 Admin via Domain Admins group                     v1: MISSED                            v2: DETECTED R5
+S9 Archive with 7-Zip                                v1: MISSED                            v2: DETECTED R11
+
+Evasion variants detected: v1 0/9   v2 9/9

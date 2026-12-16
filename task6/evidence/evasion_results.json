@@ -1,0 +1,122 @@
+[
+ {
+  "scenario": "S0 Original attack (baseline test)",
+  "v1_detected": true,
+  "v1_rules": [
+   "R1",
+   "R10",
+   "R11",
+   "R2",
+   "R3",
+   "R4",
+   "R5",
+   "R6",
+   "R7",
+   "R8",
+   "R9"
+  ],
+  "v2_detected": true,
+  "v2_rules": [
+   "R1",
+   "R10",
+   "R11",
+   "R2",
+   "R3",
+   "R4",
+   "R5",
+   "R6",
+   "R7",
+   "R8",
+   "R9"
+  ]
+ },
+ {
+  "scenario": "S1 Slow brute force (1 try / 3 min)",
+  "v1_detected": false,
+  "v1_rules": [
+   "R3"
+  ],
+  "v2_detected": true,
+  "v2_rules": [
+   "R1",
+   "R2",
+   "R3"
+  ]
+ },
+ {
+  "scenario": "S2 Distributed brute force (8 IPs x 3 tries)",
+  "v1_detected": false,
+  "v1_rules": [
+   "R3"
+  ],
+  "v2_detected": true,
+  "v2_rules": [
+   "R1",
+   "R2",
+   "R3"
+  ]
+ },
+ {
+  "scenario": "S3 Low-and-slow exfil (85 x 10 MB, every 3 min)",
+  "v1_detected": false,
+  "v1_rules": [],
+  "v2_detected": true,
+  "v2_rules": [
+   "R9"
+  ]
+ },
+ {
+  "scenario": "S4 Exfil to allow-listed backup IP",
+  "v1_detected": false,
+  "v1_rules": [],
+  "v2_detected": true,
+  "v2_rules": [
+   "R9"
+  ]
+ },
+ {
+  "scenario": "S5 PowerShell short flag (-e )",
+  "v1_detected": false,
+  "v1_rules": [],
+  "v2_detected": true,
+  "v2_rules": [
+   "R6"
+  ]
+ },
+ {
+  "scenario": "S6 URL-encoded path traversal",
+  "v1_detected": false,
+  "v1_rules": [],
+  "v2_detected": true,
+  "v2_rules": [
+   "R7"
+  ]
+ },
+ {
+  "scenario": "S7 Slow directory scan (1 req / 40 s)",
+  "v1_detected": false,
+  "v1_rules": [],
+  "v2_detected": true,
+  "v2_rules": [
+   "R8"
+  ]
+ },
+ {
+  "scenario": "S8 Admin via Domain Admins group",
+  "v1_detected": false,
+  "v1_rules": [],
+  "v2_detected": true,
+  "v2_rules": [
+   "R5"
+  ]
+ },
+ {
+  "scenario": "S9 Archive with 7-Zip",
+  "v1_detected": false,
+  "v1_rules": [],
+  "v2_detected": true,
+  "v2_rules": [
+   "R11"
+  ]
+ }
+]
